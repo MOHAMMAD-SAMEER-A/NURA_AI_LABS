@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NURA AI Labs — Polyglot Auth System</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='34'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark nura-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand nura-brand" href="index.html">
+        <span class="nura-brand-mark" aria-hidden="true">N</span>
+        <span>NURA AI Labs</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-2 mt-3 mt-lg-0">
+          <li class="nav-item">
+            <a class="nav-link nura-nav-link active" href="index.html">Architecture</a>
+          </li>
+          <li class="nav-item" id="navGuestLogin">
+            <a class="nav-link nura-nav-link" href="login.html">Sign In</a>
+          </li>
+          <li class="nav-item" id="navGuestRegister">
+            <a class="btn btn-nura-primary btn-sm px-3" href="register.html">Create Account</a>
+          </li>
+          <li class="nav-item d-none" id="navAuthProfile">
+            <a class="btn btn-nura-primary btn-sm px-3" href="profile.html">
+              <i class="bi bi-person-badge me-1"></i>Open Profile
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="py-5">
+    <div class="container py-lg-4">
+      <!-- Quick-Access Banner when localStorage['nura_auth_token'] is present -->
+      <div id="indexAuthState" class="nura-session-banner p-4 mb-5 d-none">
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+          <div>
+            <div class="status-badge-live mb-2">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>Active Bearer Session Detected</span>
+            </div>
+            <h2 class="h5 fw-bold text-white mb-1">Welcome back to NURA Identity Workspace</h2>
+            <p class="mb-0 nura-hint">Your session token is stored locally. Jump directly to your MySQL + MongoDB + Redis profile console.</p>
+          </div>
+          <div class="d-flex gap-2 flex-shrink-0">
+            <a href="profile.html" class="btn btn-nura-primary">
+              <i class="bi bi-arrow-right-circle me-2"></i>Go to Profile
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Section -->
+      <section class="row align-items-center gy-5 gx-md-5 pb-5">
+        <div class="col-lg-7">
+          <span class="nura-eyebrow mb-3">
+            <i class="bi bi-shield-lock-fill"></i>
+            <span>Stateless Polyglot Persistence Architecture</span>
+          </span>
+          <h1 class="display-4 nura-hero-title mb-3">
+            Zero-Session <span class="nura-gradient-text">Polyglot Auth</span> &amp; Profile Engine
+          </h1>
+          <p class="nura-lead mb-4">
+            Built for NURA AI Labs: relational identity integrity in MySQL, flexible document profiles in MongoDB, and sub-millisecond Bearer token sessions in Redis—powered by clean PHP 8 REST endpoints and asynchronous jQuery AJAX.
+          </p>
+
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <span class="arch-badge">
+              <i class="bi bi-database text-info"></i> MySQL 8.0 · Credentials
+            </span>
+            <span class="arch-badge">
+              <i class="bi bi-braces text-success"></i> MongoDB 7 · Profile Docs
+            </span>
+            <span class="arch-badge">
+              <i class="bi bi-lightning-charge text-danger"></i> Redis 7 · Bearer TTL
+            </span>
+          </div>
+
+          <div id="indexGuestCtas" class="d-flex flex-wrap gap-3">
+            <a href="register.html" class="btn btn-nura-primary btn-lg px-4">
+              <i class="bi bi-person-plus me-2"></i>Get Started
+            </a>
+            <a href="login.html" class="btn btn-nura-outline btn-lg px-4">
+              <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="nura-card p-4 p-md-4">
+            <div class="d-flex align-items-center justify-content-between border-bottom border-secondary-subtle pb-3 mb-3">
+              <span class="fw-semibold text-white">
+                <i class="bi bi-diagram-3 me-2 text-info"></i>Request Lifecycle
+              </span>
+              <span class="badge text-bg-dark border border-secondary-subtle">No PHP Sessions</span>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">1. Registration Flow</div>
+              <div class="meta-value small">Validates inputs &rarr; hashes with bcrypt &rarr; writes MySQL <code>users</code> + initializes MongoDB <code>profiles</code>.</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">2. Token Issuance</div>
+              <div class="meta-value small">Issues 64-char crypto-random Bearer token &rarr; stores <code>session:&lt;token&gt;</code> in Redis with 24h TTL.</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">3. Stateless Profile Sync</div>
+              <div class="meta-value small"><code>Authorization: Bearer</code> validates in Redis, refreshes TTL, and merges MySQL + MongoDB state.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Three-Database Architecture Cards -->
+      <section class="pt-3">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="nura-card-subtle p-4 h-100">
+              <div class="arch-icon-box arch-icon-mysql">
+                <i class="bi bi-database-lock"></i>
+              </div>
+              <h2 class="h5 fw-bold text-white mb-2">MySQL Relational Core</h2>
+              <p class="nura-hint mb-0">
+                Stores immutable identity records (<code>id</code>, <code>username</code>, <code>email</code>, <code>password_hash</code>) using strict PDO prepared statements with emulated prepares disabled.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="nura-card-subtle p-4 h-100">
+              <div class="arch-icon-box arch-icon-mongo">
+                <i class="bi bi-file-earmark-code"></i>
+              </div>
+              <h2 class="h5 fw-bold text-white mb-2">MongoDB Profile Store</h2>
+              <p class="nura-hint mb-0">
+                Persists rich, schema-flexible user attributes (<code>full_name</code>, <code>age</code>, <code>location</code>, <code>bio</code>, <code>interests[]</code>) linked via indexed <code>mysql_user_id</code>.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="nura-card-subtle p-4 h-100">
+              <div class="arch-icon-box arch-icon-redis">
+                <i class="bi bi-key"></i>
+              </div>
+              <h2 class="h5 fw-bold text-white mb-2">Redis Ephemeral Sessions</h2>
+              <p class="nura-hint mb-0">
+                Replaces server-side PHP sessions completely. Bearer tokens live in <code>localStorage</code> on the client and expire automatically in Redis via <code>SETEX</code> / <code>EXPIRE</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="nura-footer py-4 mt-auto">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+      <span>NURA AI Labs &middot; Polyglot Authentication Platform</span>
+      <span>HTML5 &middot; Bootstrap 5 &middot; jQuery AJAX &middot; PHP 8 &middot; MySQL &middot; MongoDB &middot; Redis</span>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>

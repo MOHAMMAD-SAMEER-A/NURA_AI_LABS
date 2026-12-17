@@ -1,0 +1,13 @@
+{
+    "name": "nura-ai-labs/polyglot-auth",
+    "description": "NURA AI Labs Polyglot Authentication and User Profile Service (MySQL + MongoDB + Redis)",
+    "type": "project",
+    "require": {
+        "mongodb/mongodb": "^1.17",
+        "predis/predis": "^3.0",
+        "vlucas/phpdotenv": "^5.6"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

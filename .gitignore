@@ -1,0 +1,14 @@
+# Environment & secrets
+php/.env
+
+# Composer dependencies (installed inside Docker image)
+php/vendor/
+
+# Submission artifacts
+submission_deliverables/
+
+# OS & editor files
+.DS_Store
+*.log
+.idea/
+.vscode/
