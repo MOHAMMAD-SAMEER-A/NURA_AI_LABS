@@ -12,3 +12,5 @@ submission_deliverables/
 *.log
 .idea/
 .vscode/
+.vercel
+.env*
